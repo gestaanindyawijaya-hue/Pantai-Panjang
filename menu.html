@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Site Metas -->
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+  <link rel="shortcut icon" href="images/PantaiPanjang2.png" type="">
+
+  <title> Daya Tarik Pantai </title>
+
+  <!-- bootstrap core css -->
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+
+  <!--owl slider stylesheet -->
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+  <!-- nice select  -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css" integrity="sha512-CruCP+TD3yXzlvvijET8wV5WxxEh5H8P4cmz0RFbKK6FlZ2sYl3AEsKlLPHbniXKSrDdFewhbmBK5skbdsASbQ==" crossorigin="anonymous" />
+  <!-- font awesome style -->
+  <link href="css/font-awesome.min.css" rel="stylesheet" />
+
+  <!-- Custom styles for this template -->
+  <link href="css/style.css" rel="stylesheet" />
+  <!-- responsive style -->
+  <link href="css/responsive.css" rel="stylesheet" />
+<!-- Style CSS Tambahan untuk Full Video Background -->
+  <!-- Style CSS Tambahan untuk Full Video Background -->
+  <style>
+    /* Mengatur hero_area agar min-height mencakup header dan konten tengah */
+    .hero_area {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Video Background Penuh */
+    .bg-box {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+      filter: blur(20px);
+      -webkit-filter: blur(20px);
+    }
+
+    .video-background {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Layer transparan gelap agar video melingkupi seluruh area dengan warna yang lembut */
+    .bg-box::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(34, 40, 49, 0.55);
+    }
+
+    /* Memastikan section about transparan agar video background di belakangnya terlihat */
+    .about_section {
+      position: relative;
+      z-index: 1;
+      background: transparent !important;
+    }
+  </style>
+
+</head>
+
+<body class="sub_page">
+
+  <!-- hero_area membungkus header DAN section about -->
+  <div class="hero_area">
+    <div class="bg-box">
+      <video class="video-background" autoplay muted loop playsinline>
+        <source src="VidPantai1.mp4" type="video/mp4">
+        Browser Anda tidak mendukung tag video.
+      </video>
+    </div>
+
+    <!-- header section starts -->
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container ">
+          <a class="navbar-brand" href="index.html">
+            <span>
+              PANTAI PANJANG
+            </span>
+          </a>
+
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class=""> </span>
+          </button>
+
+         <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mx-auto ">
+              <li class="nav-item ">
+                <a class="nav-link" href="index.html">Beranda Pantai Panjang</a>
+              </li>
+              <li class="nav-item active">
+                <a class="nav-link" href="menu.html">Daya Tarik Pantai<span class="sr-only">(current)</span> </a>
+              </li>
+              <li class="nav-item ">
+                <a class="nav-link" href="about.html">Destinasi Sekitar Pantai </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="book.html">Kuliner Pesisir Pantai</a>
+              </li>
+              <li class="nav-item">
+      <a class="nav-link" href="peta.html">Peta & Informasi Pantai</a>
+    </li>
+            </ul>
+            <div class="user_option">
+              <a href="" class="order_online">
+                Datang Segera
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <!-- end header section -->
+
+  <!-- food section -->
+
+  <section class="food_section layout_padding">
+    <div class="container">
+      <div class="heading_container heading_center">
+        <h2>
+        Menu Pilihan
+        </h2>
+      </div>
+
+      <ul class="filters_menu">
+        <li class="active" data-filter="*">All</li>
+        <li data-filter=".burger">Pantai Sekitar</li>
+        <li data-filter=".pizza">Spot Foto</li>
+        <li data-filter=".pasta">Fasilitas</li>
+        <li data-filter=".fries">Sejarah Pantai</li>
+      </ul>
+
+      <div class="filters-content">
+        <div class="row grid">
+          <div class="col-sm-6 col-lg-4 all pizza">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/spot.jpg" alt="">
+                </div>
+                <div class="detail-box">
+                  <h5>
+                   landmark Pantai
+                  </h5>
+                  <p>
+                   Area landmark ini dinilai pengunjung sebagai tempat sempurna untuk bersantai menikmati langit biru bersih dan pemandangan matahari terbenam (sunset) yang menakjubkan.
+                  </p>
+                  <div class="options">
+                    <h6>
+                      Spot Foto
+                    </h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-4 all burger">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/pasirputih.jpg" alt="">
+                </div>
+                <div class="detail-box">
+                  <h5>
+                    Pantai Pasir Putih
+                  </h5>
+                  <p>
+                   Pantai Pasir Putih  Bengkulu adalah bagian dari kawasan Pantai Panjang yang terkenal dengan pasir putih halus, suasana tenang, dan panorama sunset terbaik di Kota Bengkulu.
+
+                  </p>
+                  <div class="options">
+                    <h6>
+                      Pantai Sekitar
+                    </h6>
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-4 all pizza">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/cemara.jpg" alt="">
+                </div>
+                <div class="detail-box">
+                  <h5>
+                    Lorong Cemara
+                  </h5>
+                  <p>
+                   Lorong Cemara merujuk Fenomena unik di kawasan pesisir pantai di mana ranting dan dahan pohon cemara laut (Casuarina equisetifolia) tumbuh lebat di sisi kiri dan kanan jalan pesisir hingga saling bertautan
+                  <div class="options">
+                    <h6>
+                      Spot Foto
+                    </h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-4 all pasta">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/track.jpg" alt="">
+                </div>
+                <div class="detail-box">
+                  <h5>
+                    Trak Pantai
+                  </h5>
+                  <p>
+                  Melalui lintasan olahraga di bawah cemara laut, kawasan Pantai Panjang Bengkulu hadir sebagai ruang publik optimal untuk kebugaran, interaksi sosial, dan rekreasi berbasis lingkungan
+                  </p>
+                  <div class="options">
+                    <h6>
+                    Fasilitas
+                    </h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-4 all fries">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/p11.jpg" alt="">
+                </div>
+                <div class="detail-box">
+                  <h5>
+                    Sejarah Pantai Panjang
+                  </h5>
+                  <p>
+                Pantai Panjang Bengkulu sepanjang 7 kilometer merupakan bekas jalur pertahanan strategis dan pusat perdagangan kolonial Inggris abad ke-18 di dekat Benteng Marlborough.
+              </p>
+                  <div class="options">
+                    <h6>
+                    Sejarah
+                    </h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-4 all pizza">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/PantaiP4.jpg" alt="">
+                </div>
+                <div class="detail-box">
+                  <h5>
+                    Jembatan Pantai Panjang
+                  </h5>
+                  <p>
+                   Jembatan Merah Putih di Bengkulu dulunya bernama Jembatan Pantai Panjang, atau dijuluki Jembatan Kusam karena kondisinya sempat pudar sebelum dipugar menjadi estetik.
+                  </p>
+                  <div class="options">
+                    <h6>
+                      Spot Foto
+                    </h6>
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-4 all burger">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/BatuTahu.jpg" alt="">
+                </div>
+                <div class="detail-box">
+                  <h5>
+                    Pantai Batu Tahu
+                  </h5>
+                  <p>
+                   Pantai Batu Tahu adalah destinasi wisata populer di Kota Bengkulu yang terkenal sebagai spot berburu matahari terbenam (sunset) terbaik. Pantai ini memiliki ciri khas unik berupa ribuan blok beton pemecah ombak berbentuk kubus menyerup
+                  </p>
+                  <div class="options">
+                    <h6>
+                  Pantai Sekitar
+                    </h6>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+           <div class="col-sm-6 col-lg-4 all burger">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/Perkas.jpg" alt="">
+                </div>
+                <div class="detail-box">
+                  <h5>
+                    Pantai Berkas
+                  </h5>
+                  <p>
+                    Pantai Berkas adalah salah satu destinasi wisata pantai yang terletak di Pasar Berkas, Kecamatan Teluk Segara, Kota Bengkulu, dan terintegrasi langsung dengan kawasan ikonik Pantai Panjang.
+                  </p>
+                  <div class="options">
+                    <h6>
+                    Pantai Sekitar
+                    </h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-4 all pasta">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/center.jpg" alt="">
+                </div>
+                <div class="detail-box">
+                  <h5>
+                    Sport Center
+                  </h5>
+                  <p>
+                  Pantai Batu Tahu adalah destinasi wisata populer di Kota Bengkulu yang terkenal sebagai spot berburu matahari terbenam (sunset) terbaik. Pantai ini memiliki ciri khas unik berupa ribuan blok beton pemecah ombak berbentuk kubus menyerup
+                  </p>
+                  <div class="options">
+                    <h6>
+                    Fasilitas
+                    </h6>
+                  
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-box">
+        <a href="">
+          Lihat Selanjutnya
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- end food section -->
+
+
+  <!-- footer section -->
+  <footer class="footer_section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 footer-col">
+          <div class="footer_contact">
+            <h4>
+              Hubungi Kami
+            </h4>
+            <div class="contact_link_box">
+              <a href="">
+                <i class="fa fa-map-marker" aria-hidden="true"></i>
+                <span>
+                  Lokasi, Jalan Pariwisata, Kota Bengkulu (Kecamatan Ratu Agung, Ratu Samban, Teluk Segara).
+ 
+                </span>
+              </a>
+              <a href="">
+                <i class="fa fa-phone" aria-hidden="true"></i>
+                <span>
+                  Telepon, 082281692353
+                </span>
+              </a>
+              <a href="">
+                <i class="fa fa-envelope" aria-hidden="true"></i>
+                <span>
+                  gestaanindyawijaya@gmail.com
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 footer-col">
+          <div class="footer_detail">
+            <a href="" class="footer-logo">
+              PANTAI PANJANG
+            </a>
+            <p>
+              Nikmati panorama pantai berpasir putih sepanjang 7 km, sejuknya deretan pohon cemara laut, dan spot matahari terbenam (sunset) terbaik di Kota Bengkulu.
+            </p>
+            <div class="footer_social">
+              <a href="">
+                <i class="fa fa-facebook" aria-hidden="true"></i>
+              </a>
+              <a href="">
+                <i class="fa fa-twitter" aria-hidden="true"></i>
+              </a>
+              <a href="">
+                <i class="fa fa-linkedin" aria-hidden="true"></i>
+              </a>
+              <a href="">
+                <i class="fa fa-instagram" aria-hidden="true"></i>
+              </a>
+              <a href="">
+                <i class="fa fa-pinterest" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 footer-col">
+          <h4>
+            Buka Setiap Hari
+          </h4>
+          <p>
+            Setiap Hari
+          </p>
+          <p>
+            Jam 10.00 Pagi - Jam 10.00 Malam
+          </p>
+        </div>
+      </div>
+      <div class="footer-info">
+        <p>
+          &copy; <span id="displayYear"></span> Prodi Sistem Informasi
+          <a href="https://html.design/">Kelas 1.2</a><br><br>
+          &copy; <span id="displayYear"></span> Nama: Gesta Anindya Wijaya
+          <a href="https://themewagon.com/" target="_blank">Npm: 2657201052</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+  <!-- footer section -->
+
+  <!-- jQery -->
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <!-- popper js -->
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous">
+  </script>
+  <!-- bootstrap js -->
+  <script src="js/bootstrap.js"></script>
+  <!-- owl slider -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js">
+  </script>
+  <!-- isotope js -->
+  <script src="https://unpkg.com/isotope-layout@3.0.4/dist/isotope.pkgd.min.js"></script>
+  <!-- nice select -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
+  <!-- custom js -->
+  <script src="js/custom.js"></script>
+  <!-- Google Map -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCh39n5U-4IoWpsVGUHWdqB6puEkhRLdmI&callback=myMap">
+  </script>
+  <!-- End Google Map -->
+
+</body>
+
+</html>

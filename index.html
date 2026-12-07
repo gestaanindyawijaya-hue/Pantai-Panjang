@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Site Metas -->
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+  <link rel="shortcut icon" href="images/Pantai.png" type="">
+
+  <title> Beranda Pantai Panjang </title>
+
+  <!-- bootstrap core css -->
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+
+  <!--owl slider stylesheet -->
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+  <!-- nice select  -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css" integrity="sha512-CruCP+TD3yXzlvvijET8wV5WxxEh5H8P4cmz0RFbKK6FlZ2sYl3AEsKlLPHbniXKSrDdFewhbmBK5skbdsASbQ==" crossorigin="anonymous" />
+  <!-- font awesome style -->
+  <link href="css/font-awesome.min.css" rel="stylesheet" />
+
+  <!-- Custom styles for this template -->
+  <link href="css/style.css" rel="stylesheet" />
+  <!-- responsive style -->
+  <link href="css/responsive.css" rel="stylesheet" />
+
+  <!-- Style CSS khusus -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap');
+
+    /* 1. KUNCI VIDEO DI BELAKANG SELURUH LAYAR */
+    .bg-box {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      overflow: hidden !important;
+      z-index: -999 !important;
+    }
+
+    .video-background {
+      width: 100vw !important;
+      height: 100vh !important;
+      object-fit: cover !important;
+      filter: blur(12px) !important;
+      -webkit-filter: blur(12px) !important;
+      transform: scale(1.08) !important;
+    }
+
+    /* Lapisan Overlay Gelap Transparan di Atas Video */
+    .bg-box::after {
+      content: "" !important;
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      background: rgba(20, 24, 33, 0.70) !important;
+    }
+
+    /* 2. PAKSA SELURUH SECTION KECUALI FOOTER AGAR TRANSPARAN */
+    html, body,
+    .hero_area,
+    .sub_page,
+    .offer_section,
+    .food_section,
+    .culinary_section,
+    .map_info_section,
+    .client_section {
+      background: transparent !important;
+      background-color: transparent !important;
+    }
+
+    /* KHUSUS FOOTER: Warna Latar Gelap Solid */
+    .footer_section {
+      background-color: #222831 !important;
+      position: relative !important;
+      z-index: 10 !important;
+    }
+
+    /* 3. FONT BERSAMBUNG UNTUK JUDUL SECTION KULINER & PETA */
+    .culinary_section h2, 
+    .map_info_section h2 {
+      font-family: 'Dancing Script', cursive !important;
+      font-size: 3rem !important;
+    }
+
+    /* 4. TAMPILAN KARTU KULINER (Gelap Transparan) */
+    .culinary_card {
+      background: rgba(34, 40, 49, 0.85) !important;
+      border-radius: 18px !important;
+      overflow: hidden !important;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5) !important;
+      height: 100% !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      transition: transform 0.3s ease !important;
+      backdrop-filter: blur(6px) !important;
+    }
+
+    .culinary_card:hover {
+      transform: translateY(-5px) !important;
+    }
+
+    .culinary_card .img-box {
+      width: 100% !important;
+      height: 220px !important;
+      overflow: hidden !important;
+    }
+
+    .culinary_card .img-box img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+    }
+
+    .culinary_card .card-body {
+      padding: 25px !important;
+      color: #ffffff !important;
+    }
+
+    .culinary_card .card-body h4 {
+      color: #ffbe33 !important;
+      font-size: 1.25rem !important;
+      font-weight: 600 !important;
+      margin-bottom: 15px !important;
+      display: flex !important;
+      align-items: center !important;
+    }
+
+    .culinary_card .card-body p {
+      color: #e2e8f0 !important;
+      font-size: 0.95rem !important;
+      line-height: 1.6 !important;
+      margin-bottom: 0 !important;
+    }
+
+    /* 5. TAMPILAN KARTU DETAIL WISATA (PETA) */
+    .map_info_section .info_card {
+      background: rgba(34, 40, 49, 0.85) !important;
+      border-radius: 18px !important;
+      padding: 30px !important;
+      color: #ffffff !important;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5) !important;
+      height: 100% !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      backdrop-filter: blur(6px) !important;
+    }
+
+    .map_info_section .info_card h3 {
+      color: #ffbe33 !important;
+      font-weight: 700 !important;
+      font-size: 1.8rem !important;
+      padding-bottom: 12px !important;
+      border-bottom: 2px solid #ffbe33 !important;
+      margin-bottom: 25px !important;
+    }
+
+    .map_info_section .info_item {
+      display: flex !important;
+      align-items: flex-start !important;
+      margin-bottom: 20px !important;
+    }
+
+    .map_info_section .info_item i {
+      color: #ffbe33 !important;
+      font-size: 1.3rem !important;
+      margin-right: 15px !important;
+      margin-top: 3px !important;
+      width: 20px !important;
+      text-align: center !important;
+    }
+
+    .map_info_section .info_item h5 {
+      color: #ffffff !important;
+      font-size: 1.1rem !important;
+      font-weight: 600 !important;
+      margin-bottom: 4px !important;
+    }
+
+    .map_info_section .info_item p {
+      color: #e2e8f0 !important;
+      font-size: 0.92rem !important;
+      line-height: 1.5 !important;
+      margin: 0 !important;
+    }
+
+    /* Container Google Maps Melengkung Presisi */
+    .map_container_box {
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 420px !important;
+      border-radius: 18px !important;
+      overflow: hidden !important;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5) !important;
+    }
+
+    .map_container_box iframe {
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 420px !important;
+      border: 0 !important;
+    }
+  </style>
+
+</head>
+
+<body class="sub_page">
+
+  <!-- VIDEO BACKGROUND TETAP (FIXED) -->
+  <div class="bg-box">
+    <video class="video-background" autoplay muted loop playsinline>
+      <source src="VidPantai1.mp4" type="video/mp4">
+      Browser Anda tidak mendukung tag video.
+    </video>
+  </div>
+
+  <div class="hero_area">
+    <!-- header section -->
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="index.html">
+            <span>PANTAI PANJANG</span>
+          </a>
+
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class=""> </span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mx-auto">
+              <li class="nav-item active">
+                <a class="nav-link" href="index.html">Beranda Pantai Panjang <span class="sr-only">(current)</span></a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="menu.html">Daya Tarik Pantai</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="about.html">Destinasi Sekitar Pantai</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="book.html">Kuliner Pesisir Pantai</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="peta.html">Peta & Informasi Pantai</a>
+              </li>
+            </ul>
+            <div class="user_option">
+              <a href="" class="order_online">Datang Segera</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- slider section -->
+    <section class="slider_section">
+      <div id="customCarousel1" class="carousel slide" data-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="container">
+              <div class="row align-items-center">
+                <div class="col-md-7 col-lg-6">
+                  <div class="detail-box">
+                    <h1>Pantai Panjang</h1>
+                    <p>Pantai Panjang adalah salah satu destinasi wisata alam paling populer di Kota Bengkulu yang terkenal karena memiliki garis pantai yang sangat panjang mencapai 7 kilometer dengan lebar sekitar 500 meter. Uniknya, berbeda dengan mayoritas pantai lain yang biasanya dikelilingi pohon kelapa, kawasan tepi Pantai Panjang justru didominasi oleh hamparan pohon cemara laut dan pinus yang rimbun, menciptakan suasana yang sejuk dan asri.</p>
+                    <div class="btn-box">
+                      <a href="" class="btn1">Mari datang</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-5 col-lg-6">
+                  <div class="img-box text-center">
+                    <img src="images/PantaiG3.jpg" class="img-fluid" alt="Pantai Panjang" style="max-height: 400px; object-fit: contain;">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="container">
+              <div class="row align-items-center">
+                <div class="col-md-7 col-lg-6">
+                  <div class="detail-box">
+                    <h1>Pantai Panjang</h1>
+                    <p>Jika Anda sedang mencari tempat untuk menenangkan pikiran dari hiruk-pikuk perkotaan, Pantai Panjang Bengkulu adalah jawaban terbaik untuk Anda. Mari datang dan rasakan sendiri kedamaian saat deburan ombak khas Samudra Hindia menyapa kaki Anda di atas hamparan pasir putih yang luas.</p>
+                    <div class="btn-box">
+                      <a href="" class="btn1">Nikmati Suasana</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-5 col-lg-6">
+                  <div class="img-box text-center">
+                    <img src="images/PantaiP3.jpg" class="img-fluid" alt="Pantai Panjang" style="max-height: 400px; object-fit: contain;">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="container">
+              <div class="row align-items-center">
+                <div class="col-md-7 col-lg-6">
+                  <div class="detail-box">
+                    <h1>Pantai Panjang</h1>
+                    <p>Mari berkunjung ke Pantai Panjang, destinasi wisata ikonik di Kota Bengkulu yang menyuguhkan pesona garis pantai putih sepanjang 7 kilometer dengan balutan rindangnya pohon cemara laut. Pantai ini sangat cocok untuk Anda yang ingin melepas penat, berburu sunset emas yang eksotis, hingga menikmati kuliner khas pesisir.</p>
+                    <div class="btn-box">
+                      <a href="" class="btn1">Ayo Kemari</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-5 col-lg-6">
+                  <div class="img-box text-center">
+                    <img src="images/PantaiG2.jpg" class="img-fluid" alt="Pantai Panjang" style="max-height: 400px; object-fit: contain;">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container">
+          <ol class="carousel-indicators">
+            <li data-target="#customCarousel1" data-slide-to="0" class="active"></li>
+            <li data-target="#customCarousel1" data-slide-to="1"></li>
+            <li data-target="#customCarousel1" data-slide-to="2"></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- offer section -->
+  <section class="offer_section layout_padding-bottom">
+    <div class="offer_container">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="box">
+              <div class="img-box">
+                <img src="images/sunset.jpg" alt="">
+              </div>
+              <div class="detail-box">
+                <h5>Keindahan Pantai Panjang</h5>
+                <h6><span>Lihat Dibawah</span>!!</h6>
+                <a href="">Scroll Kebawah</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="box">
+              <div class="img-box">
+                <img src="images/Sunset2.jpg" alt="">
+              </div>
+              <div class="detail-box">
+                <h5>Daya Tarik Pantai Bengkulu</h5>
+                <h6><span>Lihat Dibawah</span>!!</h6>
+                <a href="">Scroll Dibawah</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- food section -->
+  <section class="food_section layout_padding">
+    <div class="container">
+      <div class="heading_container heading_center">
+        <h2>Menu Pilihan</h2>
+      </div>
+
+      <ul class="filters_menu">
+        <li class="active" data-filter="*">All</li>
+        <li data-filter=".burger">Pantai Sekitar</li>
+        <li data-filter=".pizza">Spot Foto</li>
+        <li data-filter=".pasta">Fasilitas</li>
+        <li data-filter=".fries">Sejarah Pantai</li>
+      </ul>
+
+      <div class="filters-content">
+        <div class="row grid">
+          <div class="col-sm-6 col-lg-4 all pizza">
+            <div class="box">
+              <div>
+                <div class="img-box"><img src="images/spot.jpg" alt=""></div>
+                <div class="detail-box">
+                  <h5>Landmark Pantai</h5>
+                  <p>Area landmark ini dinilai pengunjung sebagai tempat sempurna untuk bersantai menikmati langit biru bersih dan pemandangan matahari terbenam (sunset) yang menakjubkan.</p>
+                  <div class="options"><h6>Spot Foto</h6></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all burger">
+            <div class="box">
+              <div>
+                <div class="img-box"><img src="images/pasirputih.jpg" alt=""></div>
+                <div class="detail-box">
+                  <h5>Pantai Pasir Putih</h5>
+                  <p>Pantai Pasir Putih Bengkulu adalah bagian dari kawasan Pantai Panjang yang terkenal dengan pasir putih halus, suasana tenang, dan panorama sunset terbaik di Kota Bengkulu.</p>
+                  <div class="options"><h6>Pantai Sekitar</h6></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all pizza">
+            <div class="box">
+              <div>
+                <div class="img-box"><img src="images/cemara.jpg" alt=""></div>
+                <div class="detail-box">
+                  <h5>Lorong Cemara</h5>
+                  <p>Lorong Cemara merujuk fenomena unik di kawasan pesisir pantai di mana ranting dan dahan pohon cemara laut tumbuh lebat hingga saling bertautan.</p>
+                  <div class="options"><h6>Spot Foto</h6></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all pasta">
+            <div class="box">
+              <div>
+                <div class="img-box"><img src="images/track.jpg" alt=""></div>
+                <div class="detail-box">
+                  <h5>Trak Pantai</h5>
+                  <p>Melalui lintasan olahraga di bawah cemara laut, kawasan Pantai Panjang Bengkulu hadir sebagai ruang publik optimal untuk kebugaran dan interaksi sosial.</p>
+                  <div class="options"><h6>Fasilitas</h6></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all fries">
+            <div class="box">
+              <div>
+                <div class="img-box"><img src="images/p11.jpg" alt=""></div>
+                <div class="detail-box">
+                  <h5>Sejarah Pantai Panjang</h5>
+                  <p>Pantai Panjang Bengkulu sepanjang 7 kilometer merupakan bekas jalur pertahanan strategis dan pusat perdagangan kolonial Inggris abad ke-18.</p>
+                  <div class="options"><h6>Sejarah</h6></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all pizza">
+            <div class="box">
+              <div>
+                <div class="img-box"><img src="images/PantaiP4.jpg" alt=""></div>
+                <div class="detail-box">
+                  <h5>Jembatan Pantai Panjang</h5>
+                  <p>Jembatan Merah Putih di Bengkulu dulunya bernama Jembatan Pantai Panjang, dipugar menjadi lebih estetik untuk spot foto pengunjung.</p>
+                  <div class="options"><h6>Spot Foto</h6></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all burger">
+            <div class="box">
+              <div>
+                <div class="img-box"><img src="images/BatuTahu.jpg" alt=""></div>
+                <div class="detail-box">
+                  <h5>Pantai Batu Tahu</h5>
+                  <p>Pantai Batu Tahu adalah destinasi wisata populer yang terkenal sebagai spot berburu sunset terbaik dengan struktur beton pemecah ombak unik.</p>
+                  <div class="options"><h6>Pantai Sekitar</h6></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all burger">
+            <div class="box">
+              <div>
+                <div class="img-box"><img src="images/Perkas.jpg" alt=""></div>
+                <div class="detail-box">
+                  <h5>Pantai Berkas</h5>
+                  <p>Pantai Berkas terletak di Pasar Berkas, Kecamatan Teluk Segara, Kota Bengkulu, dan terintegrasi langsung dengan kawasan Pantai Panjang.</p>
+                  <div class="options"><h6>Pantai Sekitar</h6></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all pasta">
+            <div class="box">
+              <div>
+                <div class="img-box"><img src="images/center.jpg" alt=""></div>
+                <div class="detail-box">
+                  <h5>Sport Center</h5>
+                  <p>Kawasan Sport Center Pantai Panjang menyediakan sarana pendukung bagi pengunjung yang ingin berolahraga di tepi pantai.</p>
+                  <div class="options"><h6>Fasilitas</h6></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-box">
+        <a href="">Lihat Selanjutnya</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- culinary section -->
+  <section class="culinary_section layout_padding">
+    <div class="container">
+      <div class="heading_container heading_center mb-5">
+        <h2 class="text-white font-weight-bold">
+          Nikmati Kuliner Khas Pesisir Pantai Panjang
+        </h2>
+        <p class="text-light mt-2 col-md-8 mx-auto">
+          Jelajahi kelezatan hidangan laut segar, minuman penyegar pantai, serta makanan ringan tradisional khas Bengkulu.
+        </p>
+      </div>
+
+      <div class="row">
+        <!-- KARTU 1 -->
+        <div class="col-md-6 mb-4">
+          <div class="culinary_card">
+            <div class="img-box">
+              <img src="images/makan1.jpg" alt="Ikan Bakar & Seafood">
+            </div>
+            <div class="card-body">
+              <h4><i class="fa fa-cutlery mr-2"></i> Ikan Bakar & Seafood Segar</h4>
+              <p>Berbagai pilihan ikan laut segar tangkapan nelayan lokal (seperti Ikan Kakap, Bawal, dan Tuna) yang dibakar dengan bumbu rempah khas Bengkulu serta sambal mangga muda yang menggugah selera.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KARTU 2 -->
+        <div class="col-md-6 mb-4">
+          <div class="culinary_card">
+            <div class="img-box">
+              <img src="images/makan2.jpg" alt="Es Kelapa Muda">
+            </div>
+            <div class="card-body">
+              <h4><i class="fa fa-glass mr-2"></i> Es Kelapa Muda Pantai</h4>
+              <p>Menikmati segarnya air kelapa muda langsung dari buahnya di bawah rindangnya pohon cemara laut sambil merasakan tiupan angin sepoi-sepoi Samudra Hindia.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KARTU 3 -->
+        <div class="col-md-6 mb-4">
+          <div class="culinary_card">
+            <div class="img-box">
+              <img src="images/makan3.jpg" alt="Lempuk Durian">
+            </div>
+            <div class="card-body">
+              <h4><i class="fa fa-shopping-bag mr-2"></i> Lempuk Durian & Jajanan Lokal</h4>
+              <p>Cicipi juga cemilan sore hari seperti pisang bakar keju, jagung bakar manis, serta oleh-oleh khas Bengkulu seperti Lempuk Durian dan Kerupuk Gurita yang legendaris.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KARTU 4 -->
+        <div class="col-md-6 mb-4">
+          <div class="culinary_card">
+            <div class="img-box">
+              <img src="images/makan4.jpg" alt="Waktu Terbaik">
+            </div>
+            <div class="card-body">
+              <h4><i class="fa fa-clock-o mr-2"></i> Waktu Terbaik Berkunjung</h4>
+              <p>Kawasan sentra kuliner di sepanjang Pantai Panjang mulai ramai dikunjungi menjelang sore hari (pukul 16.00 WIB) hingga malam hari sambil menikmati pemandangan matahari terbenam (sunset).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- section peta & informasi -->
+  <section class="map_info_section layout_padding">
+    <div class="container">
+      <div class="heading_container heading_center mb-5">
+        <h2 class="text-white font-weight-bold">
+          Peta Lokasi & Informasi Wisata
+        </h2>
+        <p class="text-light mt-2 col-md-8 mx-auto">
+          Temukan panduan lokasi, rute perjalanan, serta informasi praktis kunjungan Anda ke kawasan wisata Pantai Panjang Bengkulu.
+        </p>
+      </div>
+
+      <div class="row align-items-stretch">
+        <!-- Detail Wisata -->
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <div class="info_card">
+            <h3>Detail Wisata</h3>
+
+            <div class="info_item">
+              <i class="fa fa-map-marker"></i>
+              <div>
+                <h5>Lokasi</h5>
+                <p>Kecamatan Ratu Agung, Ratu Samban, & Teluk Segara, Kota Bengkulu, Provinsi Bengkulu.</p>
+              </div>
+            </div>
+
+            <div class="info_item">
+              <i class="fa fa-car"></i>
+              <div>
+                <h5>Aksesibilitas</h5>
+                <p>Hanya ± 15 menit dari Pusat Kota Bengkulu dan ± 30 menit dari Bandara Fatmawati Soekarno.</p>
+              </div>
+            </div>
+
+            <div class="info_item">
+              <i class="fa fa-clock-o"></i>
+              <div>
+                <h5>Jam Operasional</h5>
+                <p>Buka 24 Jam Setiap Hari (Waktu terbaik berkunjung: 15.30 - 18.30 WIB untuk Sunset).</p>
+              </div>
+            </div>
+
+            <div class="info_item">
+              <i class="fa fa-ticket"></i>
+              <div>
+                <h5>Tiket Masuk</h5>
+                <p>Gratis (Hanya dikenakan retribusi parkir kendaraan umum/pribadi).</p>
+              </div>
+            </div>
+
+            <div class="info_item">
+              <i class="fa fa-info-circle"></i>
+              <div>
+                <h5>Fasilitas Utama</h5>
+                <p>Jogging track, gazebo/saung santai, area parkir luas, musholla, toilet umum, dan sentra kuliner.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Maps -->
+        <div class="col-lg-6">
+          <div class="map_container_box">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15924.31682498701!2d102.261891!3d-3.805566!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e36b0019e0839e1%3A0xb3cf5bb546bf0bc6!2sPantai%20Panjang%20Bengkulu!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- client section -->
+  <section class="client_section layout_padding-bottom">
+    <div class="container">
+      <div class="heading_container heading_center psudo_white_primary mb_45">
+        <h2>Apa Perkataan Pengunjung Yang Mampir</h2>
+      </div>
+      <div class="carousel-wrap row">
+        <div class="owl-carousel client_owl-carousel">
+          <div class="item">
+            <div class="box">
+              <div class="detail-box">
+                <p>Suasananya sejuk sekali karena banyak pohon cemara laut di sepanjang tepi pantai. Udara segar, tempatnya bersih, dan kulinernya seperti ikan bakar khas Bengkulu rasanya luar biasa lezat!</p>
+                <h6>Mr.Beast</h6>
+                <p>Youtuber</p>
+              </div>
+              <div class="img-box">
+                <img src="images/Muka1.jpg" alt="" class="box-img">
+              </div>
+            </div>
+          </div>
+          <div class="item">
+            <div class="box">
+              <div class="detail-box">
+                <p>Pantai Panjang ini luas sekali! Garis pasirnya sangat panjang dan pemandangan sunset di sore hari benar-benar memukau. Sangat cocok untuk tempat bersantai bersama keluarga.</p>
+                <h6>Cr.Ronaldo</h6>
+                <p>Pemain Bola</p>
+              </div>
+              <div class="img-box">
+                <img src="images/muka2.jpg" alt="" class="box-img">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- footer section -->
+  <footer class="footer_section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 footer-col">
+          <div class="footer_contact">
+            <h4>Hubungi Kami</h4>
+            <div class="contact_link_box">
+              <a href="">
+                <i class="fa fa-map-marker" aria-hidden="true"></i>
+                <span>Lokasi, Jalan Pariwisata, Kota Bengkulu (Kecamatan Ratu Agung, Ratu Samban, Teluk Segara).</span>
+              </a>
+              <a href="">
+                <i class="fa fa-phone" aria-hidden="true"></i>
+                <span>Telepon, 082281692353</span>
+              </a>
+              <a href="">
+                <i class="fa fa-envelope" aria-hidden="true"></i>
+                <span>gestaanindyawijaya@gmail.com</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 footer-col">
+          <div class="footer_detail">
+            <a href="" class="footer-logo">PANTAI PANJANG</a>
+            <p>Nikmati panorama pantai berpasir putih sepanjang 7 km, sejuknya deretan pohon cemara laut, dan spot matahari terbenam (sunset) terbaik di Kota Bengkulu.</p>
+            <div class="footer_social">
+              <a href=""><i class="fa fa-facebook" aria-hidden="true"></i></a>
+              <a href=""><i class="fa fa-twitter" aria-hidden="true"></i></a>
+              <a href=""><i class="fa fa-linkedin" aria-hidden="true"></i></a>
+              <a href=""><i class="fa fa-instagram" aria-hidden="true"></i></a>
+              <a href=""><i class="fa fa-pinterest" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 footer-col">
+          <h4>Buka Setiap Hari</h4>
+          <p>Setiap Hari</p>
+          <p>Jam 10.00 Pagi - Jam 10.00 Malam</p>
+        </div>
+      </div>
+      <div class="footer-info">
+        <p>
+          &copy; <span id="displayYear"></span> Prodi Sistem Informasi
+          <a href="https://html.design/">Kelas 1.2</a><br><br>
+          &copy; <span id="displayYear"></span> Nama: Gesta Anindya Wijaya
+          <a href="https://themewagon.com/" target="_blank">Npm: 2657201052</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+  <script src="js/bootstrap.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+  <script src="https://unpkg.com/isotope-layout@3.0.4/dist/isotope.pkgd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
+  <script src="js/custom.js"></script>
+</body>
+
+</html>

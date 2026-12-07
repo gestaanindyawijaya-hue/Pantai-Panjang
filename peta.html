@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Site Metas -->
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+  <link rel="shortcut icon" href="images/pasirputih.jpg" type="">
+
+  <title> Peta & Informasi - Pantai Panjang </title>
+
+  <!-- bootstrap core css -->
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+
+  <!--owl slider stylesheet -->
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+  <!-- nice select  -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css" integrity="sha512-CruCP+TD3yXzlvvijET8wV5WxxEh5H8P4cmz0RFbKK6FlZ2sYl3AEsKlLPHbniXKSrDdFewhbmBK5skbdsASbQ==" crossorigin="anonymous" />
+  <!-- font awesome style -->
+  <link href="css/font-awesome.min.css" rel="stylesheet" />
+
+  <!-- Custom styles for this template -->
+  <link href="css/style.css" rel="stylesheet" />
+  <!-- responsive style -->
+  <link href="css/responsive.css" rel="stylesheet" />
+
+  <style>
+    /* Pembungkus tunggal untuk video background */
+    .hero_area {
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Video Background Penuh (Fixed agar tidak terpotong saat scroll) */
+    .bg-box {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .video-background {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(15px);
+      -webkit-filter: blur(15px);
+      transform: scale(1.1);
+    }
+
+    /* Layer transparan gelap */
+    .bg-box::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(34, 40, 49, 0.7);
+    }
+
+    /* Styling khusus untuk section peta & informasi */
+    .map_info_section {
+      position: relative;
+      z-index: 1;
+      background: transparent !important;
+    }
+
+    /* Kartu Informasi di Kiri */
+    .info_card {
+      background: rgba(34, 40, 49, 0.85);
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 30px;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      height: 100%;
+    }
+
+    .info_card h3 {
+      color: #ffbe33;
+      margin-bottom: 25px;
+      font-weight: bold;
+      font-size: 1.8rem;
+      border-bottom: 2px solid #ffbe33;
+      padding-bottom: 10px;
+    }
+
+    .info_item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .info_item i {
+      font-size: 22px;
+      color: #ffbe33;
+      margin-right: 15px;
+      width: 30px;
+      text-align: center;
+      margin-top: 3px;
+    }
+
+    .info_item h5 {
+      margin-bottom: 4px;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .info_item p {
+      margin: 0;
+      color: #dddddd;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* Container Google Maps di Kanan */
+    .map_container_box {
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      height: 100%;
+      min-height: 480px;
+    }
+
+    .map_container_box iframe {
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 480px;
+      border: 0;
+      display: block;
+    }
+  </style>
+
+</head>
+
+<body class="sub_page">
+
+  <!-- HERO_AREA TUNGGAL UNTUK SELURUH HALAMAN -->
+  <div class="hero_area">
+    <div class="bg-box">
+      <video class="video-background" autoplay muted loop playsinline>
+        <source src="VidPantai1.mp4" type="video/mp4">
+        Browser Anda tidak mendukung tag video.
+      </video>
+    </div>
+
+    <!-- header section starts -->
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container ">
+          <a class="navbar-brand" href="index.html">
+            <span>
+              PANTAI PANJANG
+            </span>
+          </a>
+
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class=""> </span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mx-auto ">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Beranda Pantai Panjang</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="menu.html">Daya Tarik Pantai</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="about.html">Destinasi Sekitar Pantai</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="book.html">Kuliner Pesisir Pantai </a>
+              </li>
+              <li class="nav-item active">
+                <a class="nav-link" href="peta.html">Peta & Informasi Pantai <span class="sr-only">(current)</span></a>
+              </li>
+            </ul>
+            <div class="user_option">
+              <a href="" class="order_online">
+                Datang Segera
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <!-- end header section -->
+
+    <!-- section peta & informasi -->
+    <section class="map_info_section layout_padding">
+      <div class="container">
+        <div class="heading_container heading_center mb-5">
+          <h2 class="text-white font-weight-bold">
+            Peta Lokasi & Informasi Wisata
+          </h2>
+          <p class="text-light mt-2 col-md-8 mx-auto">
+            Temukan panduan lokasi, rute perjalanan, serta informasi praktis kunjungan Anda ke kawasan wisata Pantai Panjang Bengkulu.
+          </p>
+        </div>
+
+        <div class="row align-items-stretch">
+          <!-- Kolom Kiri: Informasi Praktis -->
+          <div class="col-lg-6 mb-4 mb-lg-0">
+            <div class="info_card">
+              <h3>Detail Wisata</h3>
+
+              <div class="info_item">
+                <i class="fa fa-map-marker"></i>
+                <div>
+                  <h5>Lokasi</h5>
+                  <p>Kecamatan Ratu Agung, Ratu Samban, & Teluk Segara, Kota Bengkulu, Provinsi Bengkulu.</p>
+                </div>
+              </div>
+
+              <div class="info_item">
+                <i class="fa fa-car"></i>
+                <div>
+                  <h5>Aksesibilitas</h5>
+                  <p>Hanya ± 15 menit dari Pusat Kota Bengkulu dan ± 30 menit dari Bandara Fatmawati Soekarno.</p>
+                </div>
+              </div>
+
+              <div class="info_item">
+                <i class="fa fa-clock-o"></i>
+                <div>
+                  <h5>Jam Operasional</h5>
+                  <p>Buka 24 Jam Setiap Hari (Waktu terbaik berkunjung: 15.30 - 18.30 WIB untuk Sunset).</p>
+                </div>
+              </div>
+
+              <div class="info_item">
+                <i class="fa fa-ticket"></i>
+                <div>
+                  <h5>Tiket Masuk</h5>
+                  <p>Gratis (Hanya dikenakan retribusi parkir kendaraan umum/pribadi).</p>
+                </div>
+              </div>
+
+              <div class="info_item">
+                <i class="fa fa-info-circle"></i>
+                <div>
+                  <h5>Fasilitas Utama</h5>
+                  <p>Jogging track, gazebo/saung santai, area parkir luas, musholla, toilet umum, dan sentra kuliner.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Google Maps Iframe Full Size -->
+          <div class="col-lg-6">
+            <div class="map_container_box">
+              <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15924.31682498701!2d102.261891!3d-3.805566!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e36b0019e0839e1%3A0xb3cf5bb546bf0bc6!2sPantai%20Panjang%20Bengkulu!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end section peta & informasi -->
+
+  </div> 
+  <!-- PENUTUP HERO_AREA TUNGGAL -->
+
+  <!-- footer section -->
+  <footer class="footer_section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 footer-col">
+          <div class="footer_contact">
+            <h4>
+              Hubungi Kami
+            </h4>
+            <div class="contact_link_box">
+              <a href="">
+                <i class="fa fa-map-marker" aria-hidden="true"></i>
+                <span>
+                  Jalan Pariwisata, Kota Bengkulu (Kecamatan Ratu Agung, Ratu Samban, Teluk Segara).
+                </span>
+              </a>
+              <a href="">
+                <i class="fa fa-phone" aria-hidden="true"></i>
+                <span>
+                  082281692353
+                </span>
+              </a>
+              <a href="">
+                <i class="fa fa-envelope" aria-hidden="true"></i>
+                <span>
+                  gestaanindyawijaya@gmail.com
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 footer-col">
+          <div class="footer_detail">
+            <a href="" class="footer-logo">
+              PANTAI PANJANG
+            </a>
+            <p>
+              Nikmati panorama pantai berpasir putih sepanjang 7 km, sejuknya deretan pohon cemara laut, dan spot matahari terbenam (sunset) terbaik di Kota Bengkulu.
+            </p>
+            <div class="footer_social">
+              <a href=""><i class="fa fa-facebook" aria-hidden="true"></i></a>
+              <a href=""><i class="fa fa-twitter" aria-hidden="true"></i></a>
+              <a href=""><i class="fa fa-linkedin" aria-hidden="true"></i></a>
+              <a href=""><i class="fa fa-instagram" aria-hidden="true"></i></a>
+              <a href=""><i class="fa fa-pinterest" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 footer-col">
+          <h4>
+            Jam Operasional
+          </h4>
+          <p>
+            Setiap Hari
+          </p>
+          <p>
+            10.00 WIB - 22.00 WIB
+          </p>
+        </div>
+      </div>
+      <div class="footer-info">
+        <p>
+          &copy; <span id="displayYear"></span> Prodi Sistem Informasi - Kelas 1.2<br><br>
+          Nama: Gesta Anindya Wijaya | NPM: 2657201052
+        </p>
+      </div>
+    </div>
+  </footer>
+  <!-- footer section -->
+
+  <!-- jQuery -->
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <!-- popper js -->
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+  <!-- bootstrap js -->
+  <script src="js/bootstrap.js"></script>
+  <!-- owl slider -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+  <!-- isotope js -->
+  <script src="https://unpkg.com/isotope-layout@3.0.4/dist/isotope.pkgd.min.js"></script>
+  <!-- nice select -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
+  <!-- custom js -->
+  <script src="js/custom.js"></script>
+
+</body>
+
+</html>
